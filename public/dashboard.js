@@ -118,7 +118,13 @@ try {
   const filters = byId("filters");
   filters.addEventListener("submit", (event) => event.preventDefault());
   filters.addEventListener("input", render);
-  filters.addEventListener("reset", () => queueMicrotask(render));
+  filters.addEventListener("reset", (event) => {
+    event.preventDefault();
+    service.value = "";
+    from.value = from.defaultValue;
+    through.value = through.defaultValue;
+    render();
+  });
   render();
   status.hidden = true;
   byId("dashboard").hidden = false;
