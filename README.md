@@ -10,6 +10,10 @@ bun server.ts
 
 Open http://127.0.0.1:3000. Run the tests with `bun test`.
 
+## API
+
+`GET /api/usage` returns `{ rows, duplicates }` as JSON. Each row includes the UTC calendar date (`YYYY-MM-DD`), normalized service, region, requests, errors, nullable `p95_ms`, and signed `cost_usd`. The dashboard filters the full export locally. `HEAD` returns the response headers, and writes return `405 Method Not Allowed`.
+
 ## How to read it
 
 - Error rate is total errors divided by total requests. The breakdown orders services from highest to lowest error rate.
