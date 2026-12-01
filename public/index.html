@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service health</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+  <header><div class="shell brand">Operations <span>/</span> Service health</div></header>
+  <main class="shell">
+    <div class="intro">
+      <h1>Service health</h1>
+      <p>Review reliability and spend across your services.</p>
+    </div>
+    <p id="status" role="status">Loading service usage…</p>
+    <div id="dashboard" hidden>
+      <form class="filters" id="filters">
+        <label>Service<select id="service"><option value="">All services</option></select></label>
+        <label>From<input type="date" id="from"></label>
+        <label>Through<input type="date" id="through"></label>
+        <button type="reset">Reset</button>
+      </form>
+      <p id="empty" role="status" hidden></p>
+      <div id="results">
+        <dl class="metrics">
+          <div><dt>Requests</dt><dd id="requests"></dd></div>
+          <div><dt>Error rate</dt><dd id="error-rate"></dd></div>
+          <div><dt>Net spend</dt><dd id="spend"></dd></div>
+        </dl>
+        <aside aria-label="Reliability trend" id="trend" hidden></aside>
+        <section aria-labelledby="breakdown">
+          <h2 id="breakdown">Service breakdown</h2>
+          <p id="coverage"></p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Service breakdown table">
+            <table>
+              <thead><tr><th scope="col">Service</th><th scope="col">Days</th><th scope="col">Requests</th><th scope="col">Errors</th><th scope="col">Error rate</th><th scope="col">Peak daily p95</th><th scope="col">Net spend</th></tr></thead>
+              <tbody id="services"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <details><summary>Data notes</summary><p id="notes"></p></details>
+    </div>
+  </main>
+</body>
+</html>
