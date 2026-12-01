@@ -1,7 +1,5 @@
-import source from "./data/service-usage.json";
-import { cleanUsage } from "./usage";
+import usage from "./api/usage";
 
-const usage = cleanUsage(source);
 const assets = new Map([
   ["/", Bun.file(import.meta.dir + "/public/index.html")],
   ["/dashboard.js", Bun.file(import.meta.dir + "/public/dashboard.js")],
@@ -14,10 +12,10 @@ export function startServer(port = 3000) {
     port,
     fetch(request) {
       const { pathname } = new URL(request.url);
-      const isUsage = pathname === "/api/usage";
+      if (pathname === "/api/usage") return usage.fetch(request);
       const asset = assets.get(pathname);
 
-      if (!isUsage && !asset) {
+      if (!asset) {
         return new Response("Not found", { status: 404 });
       }
       if (request.method !== "GET" && request.method !== "HEAD") {
@@ -27,7 +25,7 @@ export function startServer(port = 3000) {
         });
       }
 
-      const response = isUsage ? Response.json(usage) : new Response(asset);
+      const response = new Response(asset);
       return request.method === "HEAD" ? new Response(null, { headers: response.headers }) : response;
     },
   });
